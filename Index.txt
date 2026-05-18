@@ -1,0 +1,1281 @@
+<!-- #by: www.madrasahebat.com-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengumuman Kelulusan</title>
+  
+  <!-- CSS Framework & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    :root {
+      --primary-color: #007D40; /* Kemenag Green */
+      --primary-hover: #006030;
+      --secondary-color: #e8f5e9;
+      --text-main: #2d3748;
+      --bg-light: #f8fafc;
+    }
+    
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    /* Kemenag Green Overrides */
+    .text-primary { color: var(--primary-color) !important; }
+    .bg-primary { background-color: var(--primary-color) !important; }
+    .btn-primary { background-color: var(--primary-color); border-color: var(--primary-color); }
+    .btn-primary:hover { background-color: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-outline-primary { color: var(--primary-color); border-color: var(--primary-color); }
+    .btn-outline-primary:hover { background-color: var(--primary-color); color: #fff; }
+    .nav-link.active { color: var(--primary-color) !important; font-weight: 600; border-bottom: 2px solid var(--primary-color); }
+
+    /* Utilities */
+    .hover-primary:hover { color: var(--primary-color) !important; transform: scale(1.1); transition: all 0.2s ease-in-out; }
+
+    /* PRELOADER CUSTOM KEMENAG */
+    .preloader-overlay {
+      position: fixed; inset: 0; background: #ffffff; z-index: 10000;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      transition: opacity 0.5s ease;
+    }
+    .kemenag-loader-box { position: relative; width: 100px; height: 100px; display: flex; justify-content: center; align-items: center; }
+    .kemenag-loader-box img { width: 60px; height: 60px; z-index: 2; object-fit: contain; }
+    .kemenag-circle-spin {
+      position: absolute; inset: 0; border: 4px solid var(--secondary-color);
+      border-top-color: var(--primary-color); border-radius: 50%;
+      animation: spin-kemenag 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite; z-index: 1;
+    }
+    @keyframes spin-kemenag { 100% { transform: rotate(360deg); } }
+
+    /* SKELETON TIER 2 */
+    .placeholder-glow .placeholder {
+      background: linear-gradient(90deg, #e2e8f0 25%, #cbd5e1 50%, #e2e8f0 75%);
+      background-size: 200% 100%; animation: shimmer 1.5s infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    /* UI Components */
+    .card { border-radius: 12px; border: none; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+    .app-header { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.05); padding: 15px 0; position: sticky; top: 0; z-index: 100; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; box-shadow: 0 -2px 10px rgba(0,0,0,0.05); z-index: 100; border-top-left-radius: 15px; border-top-right-radius: 15px; }
+    .nav-item-custom { text-align: center; padding: 10px 0; cursor: pointer; color: #64748b; font-size: 0.85rem; }
+    .nav-item-custom i { display: block; font-size: 1.2rem; margin-bottom: 3px; }
+    .nav-item-custom.active { color: var(--primary-color); }
+
+    /* Countdown Styles */
+    .countdown-box { display: flex; justify-content: center; gap: 15px; margin: 30px 0; }
+    .cd-item { background: var(--primary-color); color: white; width: 70px; height: 70px; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; box-shadow: 0 4px 10px rgba(0,125,64,0.3); }
+    .cd-number { font-size: 1.5rem; font-weight: bold; line-height: 1; margin-bottom: 2px; }
+    .cd-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
+
+    /* Result Card */
+    .result-lulus { border-top: 5px solid #10b981; }
+    .result-tidak-lulus { border-top: 5px solid #ef4444; }
+    .status-badge-lulus { background-color: #10b981; color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 1.1rem;}
+    .status-badge-tidak { background-color: #ef4444; color: white; padding: 8px 16px; border-radius: 20px; font-weight: bold; font-size: 1.1rem;}
+
+    @media (min-width: 992px) {
+      .bottom-nav { display: none; }
+      .desktop-sidebar { display: block; position: fixed; width: 250px; top: 70px; bottom: 0; background: #fff; border-right: 1px solid #e2e8f0; padding: 20px; }
+      .main-content { margin-left: 250px; padding: 30px; }
+      .nav-item-custom { text-align: left; padding: 12px 15px; border-radius: 8px; margin-bottom: 5px; font-size: 1rem; display: flex; align-items: center; gap: 10px;}
+      .nav-item-custom i { display: inline-block; margin-bottom: 0; width: 20px; text-align: center; }
+      .nav-item-custom.active { background: var(--secondary-color); }
+    }
+    @media (max-width: 991px) {
+      .desktop-sidebar { display: none; }
+      .main-content { padding: 15px 15px 80px 15px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PRELOADER INITIAL -->
+  <div id="initialPreloader" class="preloader-overlay">
+    <div class="kemenag-loader-box">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg" alt="Logo">
+      <div class="kemenag-circle-spin"></div>
+    </div>
+    <p class="mt-4 fw-semibold text-primary" style="letter-spacing: 1px;">Memuat Aplikasi...</p>
+  </div>
+
+  <!-- TIER 1: FULL PAGE OVERLAY (Hanya Login) -->
+  <div id="fullPageLoader" style="display:none; position:fixed; inset:0; background:rgba(255,255,255,0.9); z-index:9999; justify-content:center; align-items:center; flex-direction:column; backdrop-filter:blur(4px);">
+    <div class="kemenag-loader-box mb-3">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg" alt="Logo">
+      <div class="kemenag-circle-spin"></div>
+    </div>
+    <p class="mt-2 fw-semibold text-primary">Memverifikasi Data...</p>
+  </div>
+
+  <!-- PREVIEW BADGE -->
+  <div id="previewLoginInfo" class="d-none position-fixed top-0 start-50 translate-middle-x mt-2 badge bg-warning text-dark shadow px-3 py-2 z-index-top" style="z-index: 10000;">
+    ⚠️ MODE SIMULASI (Preview)
+  </div>
+
+  <!-- LANDING PAGE (Publik) -->
+  <div id="landingPage" class="container-fluid min-vh-100 d-flex flex-column p-0 d-none" style="background: url('https://www.transparenttextures.com/patterns/cubes.png') var(--bg-light);">
+    
+    <!-- Navbar Landing -->
+    <nav class="navbar navbar-light bg-white shadow-sm py-3 px-4 position-relative" style="z-index: 10;">
+      <div class="container d-flex align-items-center justify-content-center justify-content-md-start gap-3">
+        <img id="lpLogo" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg" width="50" alt="Logo">
+        <div class="text-center text-md-start">
+          <h5 class="m-0 fw-bold text-primary" id="lpNamaMadrasah">Memuat Identitas...</h5>
+          <small class="text-muted fw-semibold" id="lpTahunAjaran">Tahun Ajaran -</small>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Hero Content -->
+    <div class="flex-grow-1 d-flex flex-column justify-content-center align-items-center py-5 px-3">
+      
+      <!-- Countdown Section -->
+      <div class="text-center mb-5" id="lpCountdownContainer">
+        <h2 class="fw-bold mb-2">Pengumuman Kelulusan</h2>
+        <!-- Identitas Madrasah Tambahan -->
+        <h4 class="fw-bold text-primary mb-1" id="lpHeroNamaMadrasah">Memuat Identitas...</h4>
+        <h6 class="text-muted fw-semibold mb-4" id="lpHeroTahunAjaran">Tahun Ajaran -</h6>
+        
+        <p class="text-muted mb-4" id="lpCountdownSubtitle">Akses kelulusan akan dibuka dalam:</p>
+        
+        <div class="countdown-box" id="lpCdBox">
+          <div class="cd-item"><span class="cd-number" id="lpCdDays">0</span><span class="cd-label">Hari</span></div>
+          <div class="cd-item"><span class="cd-number" id="lpCdHours">0</span><span class="cd-label">Jam</span></div>
+          <div class="cd-item"><span class="cd-number" id="lpCdMins">0</span><span class="cd-label">Menit</span></div>
+          <div class="cd-item"><span class="cd-number" id="lpCdSecs">0</span><span class="cd-label">Detik</span></div>
+        </div>
+        
+        <div id="lpCdOpened" class="d-none mt-4">
+          <div class="badge bg-success p-3 rounded-pill shadow-sm fs-6">
+            <i class="fa-solid fa-lock-open me-2"></i> PENGUMUMAN TELAH DIBUKA
+          </div>
+        </div>
+      </div>
+
+      <!-- Login Form Card -->
+      <div class="card p-4 shadow-lg w-100 border-0" style="max-width: 400px; border-radius: 20px;">
+        <div class="text-center mb-4">
+          <h5 class="fw-bold text-dark mb-1">Cek Kelulusan</h5>
+          <p class="text-muted small">Silakan login untuk melihat hasil</p>
+        </div>
+        <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">NISN / Username Admin</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="fa-solid fa-user text-muted"></i></span>
+              <input type="text" class="form-control" id="username" placeholder="Masukkan NISN" required>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold">Password</label>
+            <div class="input-group">
+              <span class="input-group-text bg-white"><i class="fa-solid fa-lock text-muted"></i></span>
+              <input type="password" class="form-control" id="password" placeholder="Masukkan Password" required>
+            </div>
+          </div>
+          
+          <!-- Verifikasi Keamanan / Math Captcha -->
+          <div class="mb-4">
+            <label class="form-label small fw-semibold">Verifikasi Keamanan</label>
+            <div class="input-group">
+              <span class="input-group-text bg-light fw-bold text-primary" id="captchaQuestion">? + ? =</span>
+              <input type="number" class="form-control" id="captchaAnswer" placeholder="Hasil Penjumlahan" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" style="border-radius: 10px;">
+            <i class="fa-solid fa-right-to-bracket me-2"></i> Masuk Aplikasi
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Footer Landing -->
+    <footer class="bg-white py-4 mt-auto border-top shadow-sm">
+      <div class="container text-center">
+        <h6 class="fw-bold text-primary mb-2" id="lpFooterNama">Memuat Identitas...</h6>
+        <p class="small text-muted mb-3"><i class="fa-solid fa-map-location-dot me-1"></i> <span id="lpAlamat"></span>, <span id="lpKota"></span></p>
+        
+        <!-- Media Sosial Icon Container -->
+        <div class="d-flex justify-content-center gap-3 mb-3">
+          <a href="#" class="text-muted fs-5 text-decoration-none hover-primary"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="text-muted fs-5 text-decoration-none hover-primary"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" class="text-muted fs-5 text-decoration-none hover-primary"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" class="text-muted fs-5 text-decoration-none hover-primary"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+
+        <small class="text-muted">
+          by <a href="https://www.madrasahebat.com" target="_blank" class="text-decoration-none fw-semibold text-secondary">Madrasah Hebat Bermartabat</a>
+        </small>
+      </div>
+    </footer>
+  </div>
+
+  <!-- MAIN APP (Admin & Siswa Terlogin) -->
+  <div id="mainApp" class="d-none min-vh-100 d-flex flex-column">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="container-fluid px-4 d-flex justify-content-between align-items-center">
+        <div class="d-flex align-items-center gap-2">
+          <img id="appHeaderLogo" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg" alt="Logo" width="35">
+          <h5 class="m-0 fw-bold text-primary d-none d-sm-block" id="appHeaderName">Portal Kelulusan</h5>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <div class="text-end d-none d-sm-block">
+            <div class="fw-bold text-dark" id="displayUser" style="font-size: 0.9rem;">User</div>
+            <div class="text-muted" id="displayRole" style="font-size: 0.75rem;">Role</div>
+          </div>
+          <div class="bg-light rounded-circle d-flex justify-content-center align-items-center text-primary fw-bold" style="width: 40px; height: 40px;">
+            <i class="fa-solid fa-user"></i>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="d-flex flex-grow-1">
+      <!-- Desktop Sidebar -->
+      <aside class="desktop-sidebar">
+        <!-- ADMIN MENU -->
+        <div id="menuAdmin" class="d-none">
+          <h6 class="text-muted small fw-bold px-3 mb-3 text-uppercase">Menu Admin</h6>
+          <div class="nav-item-custom active" onclick="showPage('admin-dashboard', this)">
+            <i class="fa-solid fa-users"></i> Data Siswa
+          </div>
+          <div class="nav-item-custom" onclick="showPage('admin-settings', this)">
+            <i class="fa-solid fa-gear"></i> Pengaturan
+          </div>
+        </div>
+        <!-- SISWA MENU -->
+        <div id="menuSiswa" class="d-none">
+          <h6 class="text-muted small fw-bold px-3 mb-3 text-uppercase">Menu Utama</h6>
+          <div class="nav-item-custom active" onclick="showPage('student-dashboard', this)">
+            <i class="fa-solid fa-envelope-open-text"></i> Pengumuman
+          </div>
+        </div>
+        <!-- GLOBAL MENU -->
+        <div class="mt-4 pt-3 border-top">
+          <div class="nav-item-custom text-danger" onclick="logout()">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Keluar
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content flex-grow-1">
+        
+        <!-- ==================== ADMIN PAGES ==================== -->
+        <!-- Admin Dashboard (Data Siswa) -->
+        <div id="page-admin-dashboard" class="d-none">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+            <h4 class="fw-bold mb-0">Kelola Data Siswa</h4>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-warning text-dark btn-sm rounded-pill px-3 shadow-sm border-warning" onclick="handleRenamePdfs()">
+                <i class="fa-solid fa-file-pen me-1"></i> Auto Rename
+              </button>
+              <button class="btn btn-outline-success btn-sm rounded-pill px-3 shadow-sm" onclick="handleSyncPdf()">
+                <i class="fa-solid fa-rotate me-1"></i> Sinkron PDF
+              </button>
+              <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" onclick="openModalForm()">
+                <i class="fa-solid fa-plus me-1"></i> Tambah Siswa
+              </button>
+            </div>
+          </div>
+          <div class="card p-0 overflow-hidden shadow-sm">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light text-muted small text-uppercase">
+                  <tr>
+                    <th class="ps-4">NISN</th>
+                    <th>Nama Lengkap</th>
+                    <th>Status</th>
+                    <th class="text-center">Doc PDF</th>
+                    <th class="text-end pe-4">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminDataContainer">
+                  <!-- Render Table Tier 2 Skeleton / Data here -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Settings (Identitas & Jadwal) -->
+        <div id="page-admin-settings" class="d-none">
+          <h4 class="fw-bold mb-4">Pengaturan Aplikasi</h4>
+          <div class="card p-4 shadow-sm border-0 mb-4">
+            <div id="settingsContainer">
+              <!-- Skeleton / Form Here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== STUDENT PAGES ==================== -->
+        <!-- Student Dashboard (Countdown & Result) -->
+        <div id="page-student-dashboard" class="d-none">
+          <div id="studentViewContainer">
+            <!-- Content will be handled by JS (Countdown or Result) -->
+          </div>
+        </div>
+
+        <footer class="text-center mt-5 mb-4 d-none d-lg-block">
+          <small class="text-muted">
+            by <a href="https://www.madrasahebat.com" target="_blank" class="text-decoration-none text-secondary">Madrasah Hebat Bermartabat</a>
+          </small>
+        </footer>
+
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav d-flex justify-content-around pb-2 pt-2 pb-sm-3 px-2">
+      <!-- Admin Mobile Nav -->
+      <div id="mobileMenuAdmin" class="d-none w-100 d-flex justify-content-around">
+        <div class="nav-item-custom flex-grow-1 active" onclick="showPage('admin-dashboard', this)">
+          <i class="fa-solid fa-users"></i> Data
+        </div>
+        <div class="nav-item-custom flex-grow-1" onclick="showPage('admin-settings', this)">
+          <i class="fa-solid fa-gear"></i> Setting
+        </div>
+        <div class="nav-item-custom flex-grow-1 text-danger" onclick="logout()">
+          <i class="fa-solid fa-power-off"></i> Keluar
+        </div>
+      </div>
+      <!-- Siswa Mobile Nav -->
+      <div id="mobileMenuSiswa" class="d-none w-100 d-flex justify-content-around">
+        <div class="nav-item-custom flex-grow-1 active" onclick="showPage('student-dashboard', this)">
+          <i class="fa-solid fa-envelope-open-text"></i> Hasil
+        </div>
+        <div class="nav-item-custom flex-grow-1 text-danger" onclick="logout()">
+          <i class="fa-solid fa-power-off"></i> Keluar
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- MODAL FORM ADMIN (Tambah/Edit) -->
+  <div class="modal fade" id="formModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow" style="border-radius: 15px;">
+        <div class="modal-header bg-light border-0" style="border-top-left-radius: 15px; border-top-right-radius: 15px;">
+          <h5 class="modal-title fw-bold" id="modalTitle">Tambah Siswa</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="dataForm" onsubmit="event.preventDefault(); handleFormSubmit();">
+            <input type="hidden" id="dataId">
+            <input type="hidden" id="isEdit" value="false">
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">NISN (Digunakan untuk Login)</label>
+              <input type="text" class="form-control" id="inputNisn" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Nama Lengkap</label>
+              <input type="text" class="form-control" id="inputNama" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Status Kelulusan</label>
+              <select class="form-select" id="inputStatus" required>
+                <option value="LULUS">LULUS</option>
+                <option value="TIDAK LULUS">TIDAK LULUS</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label class="form-label small fw-semibold">Keterangan Tambahan</label>
+              <textarea class="form-control" id="inputKet" rows="2" placeholder="Cth: Selamat Anda Diterima"></textarea>
+            </div>
+            <div class="d-flex justify-content-end gap-2">
+              <button type="button" class="btn btn-light border" data-bs-dismiss="modal">Batal</button>
+              <button type="submit" class="btn btn-primary px-4 shadow-sm rounded-pill">Simpan Data</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REQUIRED LIBRARY: Bootstrap (1x) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- CUSTOM SCRIPT -->
+  <script>
+    // --- STATE VARIABLES ---
+    let currentUser = null;
+    let activePage = '';
+    
+    // Global Data State
+    let dbActive = [];
+    let isDataLoaded = false;
+    let appSettings = {}; 
+    let isSettingsLoaded = false;
+    
+    // Student & Timer State
+    let studentResult = null;
+    let isStudentLoaded = false;
+    let landingCountdownInterval = null;
+    let studentCountdownInterval = null;
+    
+    // Security Captcha State
+    let currentCaptchaAnswer = 0;
+
+    // Mock Data untuk Mode Preview/Simulasi
+    let mockDB = [
+      { id: 1, nisn: '1234567890', nama: 'Ahmad Siswa', status_kelulusan: 'LULUS', keterangan: 'Selamat Anda Lulus!', link_pdf: 'https://drive.google.com/contoh1' },
+      { id: 2, nisn: '0987654321', nama: 'Budi Siswa', status_kelulusan: 'TIDAK LULUS', keterangan: 'Jangan menyerah.', link_pdf: '' }
+    ];
+    let mockSettings = {
+      countdown_time: new Date(Date.now() + 10000).toISOString(), // 10 detik kedepan untuk simulasi
+      nama_madrasah: 'MTs Al Ihsan',
+      logo_madrasah: 'https://upload.wikimedia.org/wikipedia/commons/8/82/Seal_of_the_Ministry_of_Religious_Affairs_of_the_Republic_of_Indonesia.svg',
+      tahun_ajaran: '2025/2026',
+      alamat: 'Jl. Pendidikan No. 1',
+      kota: 'Tangerang Selatan',
+      id_folder_drive: 'contoh-id-folder-123'
+    };
+
+    // --- MANDATORY HELPERS ---
+    function gasRun(funcName) {
+      var args = Array.prototype.slice.call(arguments, 1);
+      return new Promise(function(resolve, reject) {
+        var runner = google.script.run
+          .withSuccessHandler(resolve)
+          .withFailureHandler(reject);
+        runner[funcName].apply(runner, args);
+      });
+    }
+
+    function safeDate(val) {
+      if (!val) return '-';
+      if (typeof val === 'string' && val.match(/^\d{4}-\d{2}-\d{2}/)) return val.substring(0, 10);
+      try {
+        var d = new Date(val);
+        if (isNaN(d.getTime())) return '-';
+        return d.toISOString().substring(0, 10);
+      } catch (e) { return '-'; }
+    }
+
+    // TIER 1 LOADING (Full Page - for Login & Init)
+    function showFullPageLoading(msg) {
+      var loader = document.getElementById('fullPageLoader');
+      if (!loader) return;
+      if (msg) { var p = loader.querySelector('p'); if (p) p.innerText = msg; }
+      loader.style.display = 'flex';
+    }
+
+    function hideFullPageLoading() {
+      var loader = document.getElementById('fullPageLoader');
+      if (loader) loader.style.display = 'none';
+    }
+
+    // TIER 2 LOADING (Section Loading)
+    function showSectionLoading(containerId) {
+      var container = document.getElementById(containerId);
+      if (!container) return;
+      
+      var skeleton = '';
+      if (container.tagName === 'TBODY') {
+        for (var i = 0; i < 5; i++) {
+          skeleton += 
+            '<tr><td colspan="5" class="p-3"><div class="placeholder-glow d-flex align-items-center gap-3">' +
+            '<span class="placeholder rounded bg-light" style="width:100px;height:20px;"></span>' +
+            '<span class="placeholder col-4 rounded" style="height:20px;"></span>' +
+            '<span class="placeholder col-2 rounded" style="height:20px;"></span>' +
+            '</div></td></tr>';
+        }
+      } else {
+        skeleton = 
+          '<div class="card border-0 mb-3 shadow-sm"><div class="card-body placeholder-glow">' +
+          '<span class="placeholder col-7 rounded mb-3 d-block" style="height:20px;"></span>' +
+          '<span class="placeholder col-12 rounded mb-2 d-block" style="height:15px;"></span>' +
+          '<span class="placeholder col-10 rounded mb-4 d-block" style="height:15px;"></span>' +
+          '<span class="placeholder col-4 rounded bg-primary" style="height:40px;"></span>' +
+          '</div></div>';
+      }
+      container.innerHTML = skeleton;
+    }
+
+    // --- SECURITY VERIFICATION (CAPTCHA) ---
+    function generateCaptcha() {
+      var num1 = Math.floor(Math.random() * 10) + 1; // Angka 1-10
+      var num2 = Math.floor(Math.random() * 10) + 1; // Angka 1-10
+      currentCaptchaAnswer = num1 + num2;
+      
+      var captchaEl = document.getElementById('captchaQuestion');
+      if (captchaEl) captchaEl.innerText = num1 + ' + ' + num2 + ' =';
+      
+      var captchaInput = document.getElementById('captchaAnswer');
+      if (captchaInput) captchaInput.value = '';
+    }
+
+    // --- GLOBAL INITIALIZATION (APP INIT) ---
+    // Fetch setting pertama kali sebelum render apapun
+    function fetchAppInit() {
+      if (typeof google === 'undefined') {
+        setTimeout(function() {
+          appSettings = Object.assign({}, mockSettings);
+          isSettingsLoaded = true;
+          applySettingsToDOM();
+          startLandingCountdown();
+          checkLoginState();
+          
+          // Hilangkan preloader awal
+          document.getElementById('initialPreloader').style.opacity = '0';
+          setTimeout(() => document.getElementById('initialPreloader').remove(), 500);
+        }, 1000);
+      } else {
+        gasRun('getSettings')
+          .then(function(res) {
+            if(res.success) appSettings = res.settings || {};
+            isSettingsLoaded = true;
+            applySettingsToDOM();
+            startLandingCountdown();
+            checkLoginState();
+            
+            document.getElementById('initialPreloader').style.opacity = '0';
+            setTimeout(() => document.getElementById('initialPreloader').remove(), 500);
+          })
+          .catch(function(err) {
+            console.error('Init Error:', err);
+            checkLoginState(); // Fallback
+            document.getElementById('initialPreloader').style.opacity = '0';
+            setTimeout(() => document.getElementById('initialPreloader').remove(), 500);
+          });
+      }
+    }
+
+    // Terapkan identitas madrasah ke seluruh DOM
+    function applySettingsToDOM() {
+      // Landing Page
+      if(appSettings.nama_madrasah) {
+        document.getElementById('lpNamaMadrasah').innerText = appSettings.nama_madrasah;
+        document.getElementById('lpFooterNama').innerText = appSettings.nama_madrasah;
+        document.getElementById('appHeaderName').innerText = appSettings.nama_madrasah;
+        
+        var heroNama = document.getElementById('lpHeroNamaMadrasah');
+        if(heroNama) heroNama.innerText = appSettings.nama_madrasah;
+      }
+      if(appSettings.tahun_ajaran) {
+        document.getElementById('lpTahunAjaran').innerText = 'Tahun Ajaran ' + appSettings.tahun_ajaran;
+        
+        var heroTahun = document.getElementById('lpHeroTahunAjaran');
+        if(heroTahun) heroTahun.innerText = 'Tahun Ajaran ' + appSettings.tahun_ajaran;
+      }
+      if(appSettings.logo_madrasah) {
+        document.getElementById('lpLogo').src = appSettings.logo_madrasah;
+        document.getElementById('appHeaderLogo').src = appSettings.logo_madrasah;
+      }
+      if(appSettings.alamat) document.getElementById('lpAlamat').innerText = appSettings.alamat;
+      if(appSettings.kota) document.getElementById('lpKota').innerText = appSettings.kota;
+    }
+
+    // Hitung mundur di Landing Page (Publik)
+    function startLandingCountdown() {
+      if (landingCountdownInterval) clearInterval(landingCountdownInterval);
+      
+      var countdownTimeStr = appSettings.countdown_time;
+      if (!countdownTimeStr) return; // Jika tidak diatur
+      
+      var targetTime = new Date(countdownTimeStr).getTime();
+      
+      function update() {
+        var now = Date.now();
+        var distance = targetTime - now;
+        
+        if (distance <= 0) {
+          clearInterval(landingCountdownInterval);
+          document.getElementById('lpCdBox').classList.add('d-none');
+          document.getElementById('lpCountdownSubtitle').classList.add('d-none');
+          document.getElementById('lpCdOpened').classList.remove('d-none');
+          return;
+        }
+        
+        var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        document.getElementById('lpCdDays').innerText = days;
+        document.getElementById('lpCdHours').innerText = hours.toString().padStart(2, '0');
+        document.getElementById('lpCdMins').innerText = minutes.toString().padStart(2, '0');
+        document.getElementById('lpCdSecs').innerText = seconds.toString().padStart(2, '0');
+      }
+      
+      update();
+      landingCountdownInterval = setInterval(update, 1000);
+    }
+
+    // STATE MANAGER (Login ↔ App)
+    function checkLoginState() {
+      var landingPage = document.getElementById('landingPage');
+      var mainApp = document.getElementById('mainApp');
+      if (!landingPage || !mainApp) return;
+      
+      if (currentUser) {
+        landingPage.classList.add('d-none');
+        mainApp.classList.remove('d-none');
+        
+        var dUser = document.getElementById('displayUser');
+        var dRole = document.getElementById('displayRole');
+        if (dUser) dUser.innerText = currentUser.fullname || currentUser.username;
+        if (dRole) dRole.innerText = currentUser.role;
+        
+        const isAdmin = currentUser.role === 'Admin';
+        document.getElementById('menuAdmin').classList.toggle('d-none', !isAdmin);
+        document.getElementById('mobileMenuAdmin').classList.toggle('d-none', !isAdmin);
+        document.getElementById('menuSiswa').classList.toggle('d-none', isAdmin);
+        document.getElementById('mobileMenuSiswa').classList.toggle('d-none', isAdmin);
+        
+        showPage(isAdmin ? 'admin-dashboard' : 'student-dashboard');
+      } else {
+        mainApp.classList.add('d-none');
+        landingPage.classList.remove('d-none');
+        
+        var u = document.getElementById('username');
+        var p = document.getElementById('password');
+        if (u) u.value = '';
+        if (p) p.value = '';
+        
+        // Reset states but keep appSettings for landing page
+        dbActive = []; isDataLoaded = false;
+        studentResult = null; isStudentLoaded = false;
+        if(studentCountdownInterval) clearInterval(studentCountdownInterval);
+        
+        generateCaptcha(); // Generate ulang angka verifikasi tiap ke halaman login
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      checkLoginState();
+    }
+
+    // NAVIGATION
+    function showPage(pageName, navEl) {
+      activePage = pageName;
+      
+      document.querySelectorAll('.nav-item-custom').forEach(function(n) { n.classList.remove('active'); });
+      if (navEl) navEl.classList.add('active');
+      else {
+        var autoNav = document.querySelector(`.nav-item-custom[onclick*="${pageName}"]`);
+        if(autoNav) autoNav.classList.add('active');
+      }
+      
+      document.querySelectorAll('[id^="page-"]').forEach(function(p) { p.classList.add('d-none'); });
+      
+      var targetPage = document.getElementById('page-' + pageName);
+      if (targetPage) targetPage.classList.remove('d-none');
+      
+      loadPageData(pageName);
+    }
+
+    function loadPageData(pageName) {
+      if (pageName === 'admin-dashboard') {
+        if (!isDataLoaded) { showSectionLoading('adminDataContainer'); fetchAdminData(); } 
+        else { renderAdminDashboard(); }
+      } 
+      else if (pageName === 'admin-settings') {
+        if (!isSettingsLoaded) { showSectionLoading('settingsContainer'); fetchSettingsAdmin(); } 
+        else { renderSettings(); }
+      }
+      else if (pageName === 'student-dashboard') {
+        if (!isStudentLoaded) { showSectionLoading('studentViewContainer'); fetchStudentData(); } 
+        else { renderStudentDashboard(); }
+      }
+    }
+
+    // --- DATA FETCHING (WITH STALE CHECK) ---
+    function fetchAdminData(silent) {
+      var requestedPage = 'admin-dashboard';
+      if (!silent) showSectionLoading('adminDataContainer');
+      
+      if (typeof google === 'undefined') {
+        setTimeout(function() {
+          if (activePage !== requestedPage && !silent) return;
+          if (!silent || !dbActive.some(function(x) { return x._isSyncing; })) { dbActive = mockDB.slice(); }
+          isDataLoaded = true;
+          if (activePage === requestedPage) renderAdminDashboard();
+        }, 800);
+      } else {
+        gasRun('getData')
+          .then(function(res) {
+            if (activePage !== requestedPage && !silent) return;
+            if(res.success) dbActive = res.data || [];
+            isDataLoaded = true;
+            if (activePage === requestedPage) renderAdminDashboard();
+          })
+          .catch(function(err) {
+            if (activePage !== requestedPage && !silent) return;
+            showFetchError('adminDataContainer', 'admin-dashboard');
+          });
+      }
+    }
+
+    function fetchSettingsAdmin(silent) {
+      var requestedPage = 'admin-settings';
+      if (!silent) showSectionLoading('settingsContainer');
+      
+      if (typeof google === 'undefined') {
+        setTimeout(function() {
+          if (activePage !== requestedPage && !silent) return;
+          if (!silent || !appSettings._isSyncing) appSettings = Object.assign({}, mockSettings);
+          isSettingsLoaded = true;
+          applySettingsToDOM(); // update public UI
+          if (activePage === requestedPage) renderSettings();
+        }, 600);
+      } else {
+        gasRun('getSettings')
+          .then(function(res) {
+            if (activePage !== requestedPage && !silent) return;
+            if(res.success) appSettings = res.settings || {};
+            isSettingsLoaded = true;
+            applySettingsToDOM(); // update public UI
+            if (activePage === requestedPage) renderSettings();
+          })
+          .catch(function(err) {
+            if (activePage !== requestedPage && !silent) return;
+            showFetchError('settingsContainer', 'admin-settings');
+          });
+      }
+    }
+
+    function fetchStudentData() {
+      var requestedPage = 'student-dashboard';
+      
+      if (typeof google === 'undefined') {
+        setTimeout(function() {
+          if (activePage !== requestedPage) return;
+          appSettings = Object.assign({}, mockSettings);
+          let sData = mockDB.find(x => x.nisn === currentUser.username) || mockDB[0];
+          studentResult = { 
+            nama: currentUser.fullname, 
+            nisn: currentUser.username, 
+            status_kelulusan: sData.status_kelulusan, 
+            keterangan: sData.keterangan,
+            link_pdf: sData.link_pdf
+          };
+          isStudentLoaded = true;
+          renderStudentDashboard();
+        }, 1000);
+      } else {
+        gasRun('getSettings')
+          .then(function(resSettings) {
+            if (activePage !== requestedPage) return;
+            if(resSettings.success) appSettings = resSettings.settings || {};
+            return gasRun('getStudentResult', currentUser.username);
+          })
+          .then(function(resResult) {
+            if (!resResult || activePage !== requestedPage) return;
+            if(resResult.success) {
+              studentResult = resResult.data;
+              isStudentLoaded = true;
+              renderStudentDashboard();
+            } else {
+              document.getElementById('studentViewContainer').innerHTML = `<div class="text-center py-5"><i class="fa-solid fa-file-circle-xmark fa-3x text-danger mb-3"></i><p class="text-muted">${resResult.message}</p></div>`;
+            }
+          })
+          .catch(function(err) {
+            if (activePage !== requestedPage) return;
+            showFetchError('studentViewContainer', 'student-dashboard');
+          });
+      }
+    }
+
+    function showFetchError(containerId, pageName) {
+      var container = document.getElementById(containerId);
+      if (container) {
+        var isTr = container.tagName === 'TBODY';
+        var errHtml = '<div class="text-center py-5 text-danger"><i class="fa-solid fa-triangle-exclamation fa-2x mb-3"></i><p>Gagal memuat data. <a href="#" onclick="loadPageData(\''+pageName+'\')">Coba lagi</a></p></div>';
+        container.innerHTML = isTr ? '<tr><td colspan="5">' + errHtml + '</td></tr>' : errHtml;
+      }
+    }
+
+    // --- RENDER LOGIC ---
+    function renderAdminDashboard() {
+      var container = document.getElementById('adminDataContainer');
+      if (!container) return;
+      
+      if (dbActive.length === 0) {
+        container.innerHTML = '<tr><td colspan="5"><div class="text-center py-5"><i class="fa-solid fa-inbox fa-3x text-muted mb-3 d-block opacity-50"></i><p class="text-muted">Belum ada data siswa</p></div></td></tr>';
+        return;
+      }
+      
+      var html = '';
+      dbActive.forEach(function(item) {
+        var isSyncing = (item._isSyncing === true);
+        var rowClass = isSyncing ? 'opacity-50' : '';
+        var badgeClass = item.status_kelulusan === 'LULUS' ? 'bg-success' : 'bg-danger';
+        var statusBadge = '<span class="badge ' + badgeClass + '">' + item.status_kelulusan + '</span>';
+        
+        // Indikator Link PDF
+        var pdfIcon = item.link_pdf && item.link_pdf.trim() !== '' 
+          ? `<a href="${item.link_pdf}" target="_blank" class="text-success hover-primary" title="Dokumen Tersedia"><i class="fa-solid fa-file-pdf fs-5"></i></a>` 
+          : `<i class="fa-solid fa-file-excel fs-5 text-muted opacity-25" title="Dokumen Belum Tersedia"></i>`;
+
+        var actionCell = isSyncing ? '<span class="spinner-border spinner-border-sm text-primary me-1"></span><small class="text-muted fst-italic">Syncing...</small>' : 
+          '<button class="btn btn-sm btn-light border text-primary me-1" onclick="editModalForm(' + JSON.stringify(item).replace(/"/g, '&quot;') + ')"><i class="fa-solid fa-pen"></i></button>' +
+          '<button class="btn btn-sm btn-light border text-danger" onclick="handleDelete(' + item.id + ')"><i class="fa-solid fa-trash"></i></button>';
+        
+        html += `
+          <tr class="${rowClass}">
+            <td class="ps-4 fw-semibold text-dark">${item.nisn}</td>
+            <td>${item.nama}</td>
+            <td>${statusBadge}</td>
+            <td class="text-center">${pdfIcon}</td>
+            <td class="text-end pe-4">${actionCell}</td>
+          </tr>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderSettings() {
+      var container = document.getElementById('settingsContainer');
+      if (!container) return;
+      
+      var isSyncing = (appSettings._isSyncing === true);
+      var btnState = isSyncing ? 'disabled' : '';
+      var btnText = isSyncing ? '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...' : '<i class="fa-solid fa-floppy-disk me-2"></i>Simpan Pengaturan';
+      
+      var dtValue = '';
+      if (appSettings.countdown_time) {
+        try {
+          var d = new Date(appSettings.countdown_time);
+          d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+          dtValue = d.toISOString().slice(0, 16);
+        } catch(e) {}
+      }
+
+      var html = `
+        <form onsubmit="event.preventDefault(); handleSettingsSubmit();">
+          <div class="row">
+            <div class="col-12 mb-4 border-bottom pb-2">
+              <h6 class="fw-bold text-primary"><i class="fa-solid fa-school me-2"></i>Identitas Madrasah</h6>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label small fw-semibold">Nama Madrasah</label>
+              <input type="text" class="form-control" id="setNama" value="${appSettings.nama_madrasah || ''}" required ${btnState}>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label small fw-semibold">Tahun Ajaran</label>
+              <input type="text" class="form-control" id="setTahun" value="${appSettings.tahun_ajaran || ''}" required ${btnState}>
+            </div>
+            <div class="col-12 mb-3">
+              <label class="form-label small fw-semibold">URL Logo Madrasah</label>
+              <input type="url" class="form-control" id="setLogo" value="${appSettings.logo_madrasah || ''}" required ${btnState}>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label small fw-semibold">Alamat Lengkap</label>
+              <input type="text" class="form-control" id="setAlamat" value="${appSettings.alamat || ''}" required ${btnState}>
+            </div>
+            <div class="col-md-6 mb-4">
+              <label class="form-label small fw-semibold">Kota / Kabupaten</label>
+              <input type="text" class="form-control" id="setKota" value="${appSettings.kota || ''}" required ${btnState}>
+            </div>
+
+            <div class="col-12 mb-3 mt-2 border-bottom pb-2">
+              <h6 class="fw-bold text-primary"><i class="fa-solid fa-clock me-2"></i>Jadwal Pengumuman</h6>
+            </div>
+            <div class="col-md-6 mb-4">
+              <label class="form-label small fw-semibold">Waktu Buka Akses Kelulusan Siswa</label>
+              <input type="datetime-local" class="form-control" id="setWaktu" value="${dtValue}" required ${btnState}>
+            </div>
+
+            <div class="col-12 mb-3 mt-2 border-bottom pb-2">
+              <h6 class="fw-bold text-primary"><i class="fa-brands fa-google-drive me-2"></i>Google Drive (Download PDF)</h6>
+              <p class="text-muted small mb-0">Masukkan ID Folder tempat menampung file surat kelulusan. Nama file PDF harus sesuai dengan NISN siswa (contoh: 1234567890.pdf).</p>
+            </div>
+            <div class="col-12 mb-4">
+              <label class="form-label small fw-semibold">ID Folder Google Drive</label>
+              <input type="text" class="form-control" id="setFolderId" value="${appSettings.id_folder_drive || ''}" placeholder="Cth: 1A2b3C4d5E6f7G8h9I0j" ${btnState}>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-bold rounded-pill shadow-sm" ${btnState}>${btnText}</button>
+        </form>
+      `;
+      container.innerHTML = html;
+    }
+
+    function renderStudentDashboard() {
+      if(studentCountdownInterval) { clearInterval(studentCountdownInterval); studentCountdownInterval = null; }
+      
+      var container = document.getElementById('studentViewContainer');
+      if (!container) return;
+      
+      var countdownTimeStr = appSettings.countdown_time;
+      if (!countdownTimeStr) {
+        container.innerHTML = '<div class="text-center py-5"><h5 class="text-muted">Jadwal belum ditentukan oleh Admin.</h5></div>';
+        return;
+      }
+      
+      var targetTime = new Date(countdownTimeStr).getTime();
+      
+      if (Date.now() >= targetTime) {
+        renderResultCard(container);
+      } else {
+        container.innerHTML = 
+          '<div class="text-center">' +
+            '<h4 class="fw-bold mb-2">Sabar ya, belum waktunya.</h4>' +
+            '<p class="text-muted">Hasil akan otomatis terbuka dalam:</p>' +
+            '<div class="countdown-box" id="cdBox">' +
+              '<div class="cd-item"><span class="cd-number" id="cdDays">0</span><span class="cd-label">Hari</span></div>' +
+              '<div class="cd-item"><span class="cd-number" id="cdHours">0</span><span class="cd-label">Jam</span></div>' +
+              '<div class="cd-item"><span class="cd-number" id="cdMins">0</span><span class="cd-label">Menit</span></div>' +
+              '<div class="cd-item"><span class="cd-number" id="cdSecs">0</span><span class="cd-label">Detik</span></div>' +
+            '</div>' +
+          '</div>';
+          
+        function updateCD() {
+          var now = Date.now();
+          var distance = targetTime - now;
+          if (distance <= 0) {
+            clearInterval(studentCountdownInterval);
+            showSectionLoading('studentViewContainer');
+            setTimeout(function(){ renderResultCard(container); }, 500);
+            return;
+          }
+          var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+          var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+          var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+          var seconds = Math.floor((distance % (1000 * 60)) / 1000);
+          
+          var eD = document.getElementById('cdDays'); if(eD) eD.innerText = days;
+          var eH = document.getElementById('cdHours'); if(eH) eH.innerText = hours.toString().padStart(2, '0');
+          var eM = document.getElementById('cdMins'); if(eM) eM.innerText = minutes.toString().padStart(2, '0');
+          var eS = document.getElementById('cdSecs'); if(eS) eS.innerText = seconds.toString().padStart(2, '0');
+        }
+        updateCD();
+        studentCountdownInterval = setInterval(updateCD, 1000);
+      }
+    }
+
+    function renderResultCard(container) {
+      if(!studentResult) {
+        container.innerHTML = '<div class="alert alert-warning">Data kelulusan Anda tidak ditemukan. Hubungi panitia.</div>';
+        return;
+      }
+      
+      var isLulus = studentResult.status_kelulusan === 'LULUS';
+      var cardClass = isLulus ? 'result-lulus' : 'result-tidak-lulus';
+      var badgeClass = isLulus ? 'status-badge-lulus' : 'status-badge-tidak';
+      var iconHtml = isLulus ? '<i class="fa-solid fa-circle-check fa-4x text-success mb-3"></i>' : '<i class="fa-solid fa-circle-xmark fa-4x text-danger mb-3"></i>';
+      var titleText = isLulus ? 'SELAMAT!' : 'MOHON MAAF';
+      var subtitleText = isLulus ? 'Anda dinyatakan memenuhi kriteria kelulusan.' : 'Anda dinyatakan belum memenuhi kriteria kelulusan.';
+      
+      // Cek apakah dokumen PDF sudah disinkronisasi
+      var isPdfAvailable = studentResult.link_pdf && studentResult.link_pdf.trim() !== '';
+      var btnDownload = isPdfAvailable 
+        ? `<button class="btn btn-outline-primary w-100 rounded-pill fw-bold" onclick="downloadPDF()"><i class="fa-solid fa-download me-2"></i>Unduh Surat Kelulusan</button>`
+        : `<button class="btn btn-outline-secondary w-100 rounded-pill fw-bold" disabled><i class="fa-solid fa-file-excel me-2"></i>Dokumen Belum Tersedia</button>`;
+      
+      var html = `
+        <div class="card shadow-lg mx-auto ${cardClass}" style="max-width: 500px; border-radius: 15px;">
+          <div class="card-body p-5 text-center">
+            ${iconHtml}
+            <h3 class="fw-bold mb-1">${titleText}</h3>
+            <p class="text-muted mb-4">${subtitleText}</p>
+            <div class="${badgeClass} d-inline-block mb-4 shadow-sm">${studentResult.status_kelulusan}</div>
+            
+            <div class="bg-light p-3 rounded-3 text-start mb-4 border">
+              <div class="row mb-2"><div class="col-5 text-muted small fw-semibold">NISN</div><div class="col-7 fw-bold">${studentResult.nisn}</div></div>
+              <div class="row mb-2"><div class="col-5 text-muted small fw-semibold">Nama Siswa</div><div class="col-7 fw-bold">${studentResult.nama}</div></div>
+              <div class="row"><div class="col-5 text-muted small fw-semibold">Keterangan</div><div class="col-7 small">${studentResult.keterangan || '-'}</div></div>
+            </div>
+            
+            ${isLulus ? btnDownload : ''}
+          </div>
+        </div>
+      `;
+      container.innerHTML = html;
+      if(isLulus) {
+        Swal.fire({ title: 'Selamat!', text: 'Anda Lulus!', icon: 'success', timer: 2000, showConfirmButton: false, backdrop: `rgba(0,0,123,0.4)` });
+      }
+    }
+
+    // --- INSTANT DOWNLOAD DARI DATABASE ---
+    function downloadPDF() {
+      if (!studentResult || !studentResult.link_pdf) {
+        Swal.fire('Informasi', 'Dokumen Surat Kelulusan Anda belum tersedia. Silakan hubungi panitia sekolah.', 'info');
+        return;
+      }
+      
+      // Buka link Google Drive secara langsung di Tab Baru (Super Cepat)
+      window.open(studentResult.link_pdf, '_blank');
+    }
+
+    // --- TIER 3 OPTIMISTIC UI (CRUD ADMIN) ---
+    
+    // FUNGSI AUTO RENAME PDF
+    function handleRenamePdfs() {
+      Swal.fire({
+        title: 'Auto Rename PDF',
+        text: 'Sistem akan memindai file PDF di Google Drive, menghapus teks/huruf, dan menyisakan ANGKA saja (Contoh: "SKL_1234.pdf" menjadi "1234.pdf"). Lanjutkan?',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#ffc107',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: '<i class="fa-solid fa-file-pen"></i> Ya, Rename',
+        cancelButtonText: 'Batal'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          Swal.fire({
+            title: 'Memproses Drive...',
+            text: 'Sedang me-rename file di Google Drive. Mohon tunggu.',
+            allowOutsideClick: false,
+            didOpen: () => { Swal.showLoading(); }
+          });
+
+          if (typeof google === 'undefined') {
+            setTimeout(function() {
+              Swal.fire('Berhasil', 'Berhasil me-rename 5 file. (Simulasi)', 'success');
+            }, 2000);
+          } else {
+            gasRun('autoRenamePdfs')
+              .then(function(res) {
+                if (res.success) {
+                  Swal.fire('Berhasil!', res.message, 'success');
+                } else {
+                  Swal.fire('Gagal', res.message, 'error');
+                }
+              })
+              .catch(function(err) {
+                Swal.fire('Error', 'Terjadi kesalahan sistem: ' + (err.message || ''), 'error');
+              });
+          }
+        }
+      });
+    }
+
+    // FUNGSI SINKRON PDF
+    function handleSyncPdf() {
+      Swal.fire({
+        title: 'Sinkronisasi PDF',
+        text: 'Sistem akan memindai folder Google Drive dan menghubungkan otomatis file PDF dengan NISN siswa. Lanjutkan?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#007D40',
+        cancelButtonColor: '#6c757d',
+        confirmButtonText: '<i class="fa-solid fa-rotate"></i> Ya, Sinkronkan',
+        cancelButtonText: 'Batal'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          Swal.fire({
+            title: 'Memindai Drive...',
+            text: 'Mohon tunggu, jangan tutup halaman ini.',
+            allowOutsideClick: false,
+            didOpen: () => { Swal.showLoading(); }
+          });
+
+          if (typeof google === 'undefined') {
+            setTimeout(function() {
+              Swal.fire('Berhasil', 'Berhasil memindai 2 file. (Simulasi Sinkronisasi)', 'success');
+              fetchAdminData(true);
+            }, 2000);
+          } else {
+            gasRun('syncPdfLinks')
+              .then(function(res) {
+                if (res.success) {
+                  Swal.fire('Berhasil!', res.message, 'success');
+                  fetchAdminData(true); // Silent refresh data terbaru
+                } else {
+                  Swal.fire('Gagal', res.message, 'error');
+                }
+              })
+              .catch(function(err) {
+                Swal.fire('Error', 'Terjadi kesalahan sistem: ' + (err.message || ''), 'error');
+              });
+          }
+        }
+      });
+    }
+
+    function openModalForm() {
+      document.getElementById('dataId').value = ''; document.getElementById('isEdit').value = 'false';
+      document.getElementById('inputNisn').value = ''; document.getElementById('inputNama').value = '';
+      document.getElementById('inputStatus').value = 'LULUS'; document.getElementById('inputKet').value = '';
+      document.getElementById('inputNisn').readOnly = false;
+      document.getElementById('modalTitle').innerText = 'Tambah Siswa';
+      new bootstrap.Modal(document.getElementById('formModal')).show();
+    }
+
+    function editModalForm(item) {
+      document.getElementById('dataId').value = item.id; document.getElementById('isEdit').value = 'true';
+      document.getElementById('inputNisn').value = item.nisn; document.getElementById('inputNama').value = item.nama;
+      document.getElementById('inputStatus').value = item.status_kelulusan; document.getElementById('inputKet').value = item.keterangan || '';
+      document.getElementById('inputNisn').readOnly = false;
+      document.getElementById('modalTitle').innerText = 'Edit Siswa';
+      new bootstrap.Modal(document.getElementById('formModal')).show();
+    }
+
+    function handleFormSubmit() {
+      var payload = {
+        id: document.getElementById('dataId').value, isEdit: document.getElementById('isEdit').value,
+        nisn: document.getElementById('inputNisn').value.trim(), nama: document.getElementById('inputNama').value.trim(),
+        status_kelulusan: document.getElementById('inputStatus').value, keterangan: document.getElementById('inputKet').value.trim()
+      };
+      if (!payload.nisn || !payload.nama) return Swal.fire('Error', 'NISN dan Nama wajib diisi', 'warning');
+
+      var tempId = (payload.isEdit === 'true') ? parseInt(payload.id) : Date.now();
+      var tempItem = { id: tempId, nisn: payload.nisn, nama: payload.nama, status_kelulusan: payload.status_kelulusan, keterangan: payload.keterangan, _isSyncing: true };
+      var backupData = JSON.parse(JSON.stringify(dbActive));
+
+      if (payload.isEdit === 'true') {
+        var idx = dbActive.findIndex(function(x) { return String(x.id) === String(tempId); });
+        if (idx !== -1) dbActive[idx] = Object.assign({}, dbActive[idx], tempItem);
+      } else {
+        payload.id = tempId; dbActive.unshift(tempItem);
+      }
+
+      renderAdminDashboard();
+      var modalInstance = bootstrap.Modal.getInstance(document.getElementById('formModal'));
+      if (modalInstance) modalInstance.hide();
+      Swal.fire({ icon:'info', title:'Menyimpan...', toast:true, position:'bottom-end', showConfirmButton:false, timer:2000 });
+
+      if (typeof google !== 'undefined') {
+        gasRun('saveData', payload)
+          .then(function(res) {
+            if (res.success) { fetchAdminData(true); } 
+            else { dbActive = backupData; renderAdminDashboard(); Swal.fire('Error', res.message, 'error'); }
+          }).catch(function(err) {
+            dbActive = backupData; renderAdminDashboard(); Swal.fire('Error', 'Gagal menyimpan: ' + (err.message || ''), 'error');
+          });
+      } else {
+        setTimeout(function() {
+          var simIdx = dbActive.findIndex(function(x) { return x.id === tempId; });
+          if (simIdx !== -1) delete dbActive[simIdx]._isSyncing;
+          renderAdminDashboard();
+          Swal.fire({ icon:'success', title:'Tersimpan (Simulasi)', toast:true, position:'top-end', showConfirmButton:false, timer:1500 });
+        }, 1500);
+      }
+    }
+
+    function handleDelete(id) {
+      Swal.fire({ 
+        title:'Hapus Siswa?', text:'Akun login siswa juga akan dihapus.', icon:'warning', 
+        showCancelButton:true, confirmButtonColor:'#dc3545', confirmButtonText:'Ya, Hapus'
+      }).then(function(result) {
+        if (!result.isConfirmed) return;
+        var backupData = JSON.parse(JSON.stringify(dbActive));
+        
+        dbActive = dbActive.filter(function(x) { return String(x.id) !== String(id); });
+        renderAdminDashboard();
+        Swal.fire({ icon:'success', title:'Dihapus', toast:true, position:'top-end', showConfirmButton:false, timer:1500 });
+
+        if (typeof google !== 'undefined') {
+          gasRun('deleteData', id)
+            .then(function(res) { if (!res.success) { dbActive = backupData; renderAdminDashboard(); Swal.fire('Error', res.message, 'error'); } })
+            .catch(function(err) { dbActive = backupData; renderAdminDashboard(); Swal.fire('Error', 'Gagal menghapus: ' + (err.message || ''), 'error'); });
+        }
+      });
+    }
+
+    // Admin: Submit Settings Optimistic
+    function handleSettingsSubmit() {
+      var inputWaktu = document.getElementById('setWaktu').value;
+      if(!inputWaktu) return Swal.fire('Error', 'Waktu pengumuman tidak valid', 'warning');
+      
+      var payload = {
+        nama_madrasah: document.getElementById('setNama').value,
+        tahun_ajaran: document.getElementById('setTahun').value,
+        logo_madrasah: document.getElementById('setLogo').value,
+        alamat: document.getElementById('setAlamat').value,
+        kota: document.getElementById('setKota').value,
+        id_folder_drive: document.getElementById('setFolderId').value.trim(),
+        countdown_time: new Date(inputWaktu).toISOString()
+      };
+      
+      var backupSettings = Object.assign({}, appSettings);
+      
+      appSettings = Object.assign({}, payload, { _isSyncing: true });
+      applySettingsToDOM(); // Optimistic update landing page public UI
+      renderSettings();
+      
+      Swal.fire({ icon:'info', title:'Menyimpan Pengaturan...', toast:true, position:'bottom-end', showConfirmButton:false, timer:2000 });
+      
+      if (typeof google !== 'undefined') {
+        gasRun('saveSettings', payload)
+          .then(function(res) {
+            if (res.success) { fetchSettingsAdmin(true); startLandingCountdown(); }
+            else { appSettings = backupSettings; renderSettings(); applySettingsToDOM(); Swal.fire('Error', res.message, 'error'); }
+          })
+          .catch(function(err) {
+            appSettings = backupSettings; renderSettings(); applySettingsToDOM();
+            Swal.fire('Error', 'Gagal menyimpan: ' + (err.message || ''), 'error');
+          });
+      } else {
+        setTimeout(function(){
+          delete appSettings._isSyncing;
+          mockSettings = Object.assign({}, payload);
+          renderSettings();
+          startLandingCountdown();
+          Swal.fire({ icon:'success', title:'Tersimpan (Simulasi)', toast:true, position:'top-end', showConfirmButton:false, timer:1500 });
+        }, 1500);
+      }
+    }
+
+    // --- AUTHENTICATION & CAPTCHA VALIDATION ---
+    function handleLogin() {
+      var u = document.getElementById('username').value.trim();
+      var p = document.getElementById('password').value.trim();
+      var c = document.getElementById('captchaAnswer').value.trim();
+      
+      if (!u || !p || !c) return Swal.fire('Oops', 'Mohon lengkapi username, password, dan Captcha', 'warning');
+
+      // Validasi CAPTCHA di Frontend (Cepat, tanpa request ke server)
+      if (parseInt(c) !== currentCaptchaAnswer) {
+        generateCaptcha(); // Refresh captcha setiap kali salah
+        return Swal.fire('Gagal', 'Jawaban verifikasi (Captcha) salah!', 'error');
+      }
+
+      showFullPageLoading('Memverifikasi Identitas...');
+
+      if (typeof google === 'undefined') {
+        setTimeout(function() {
+          // Hanya mode simulasi (tanpa hash asli)
+          if (u === 'admin' && p === 'Madrasahebat!') { currentUser = { username: 'admin', fullname: 'Super Admin', role: 'Admin' }; } 
+          else if (u === '1234567890' && p === 'Madrasahebat!') { currentUser = { username: '1234567890', fullname: 'Ahmad Siswa', role: 'Siswa' }; } 
+          else { hideFullPageLoading(); generateCaptcha(); Swal.fire('Error', 'NISN atau Password salah.', 'error'); return; }
+          
+          hideFullPageLoading();
+          checkLoginState();
+        }, 800);
+      } else {
+        gasRun('loginUser', u, p)
+          .then(function(res) {
+            hideFullPageLoading();
+            if (res.success) { currentUser = res.user; checkLoginState(); }
+            else { generateCaptcha(); Swal.fire('Login Gagal', res.message, 'error'); }
+          })
+          .catch(function(err) {
+            hideFullPageLoading();
+            generateCaptcha();
+            Swal.fire('Error', err.message || 'Terjadi kesalahan jaringan', 'error');
+          });
+      }
+    }
+
+    // --- INIT ---
+    document.addEventListener('DOMContentLoaded', function() {
+      if (typeof google === 'undefined') {
+        var previewInfo = document.getElementById('previewLoginInfo');
+        if (previewInfo) previewInfo.classList.remove('d-none');
+      }
+      
+      // Jalankan fungsi awal (fetch identitas sekolah)
+      fetchAppInit();
+      
+      console.log('App generated using GAS WebApp Builder');
+    });
+
+  </script>
+</body>
+</html>
